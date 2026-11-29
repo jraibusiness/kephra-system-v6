@@ -1,0 +1,4 @@
+  .art-f{height:clamp(96px,20svh,140px)}.art figcaption{padding-top:5px}.lead{font-size:17px}.ps-c p{font-size:15px}.pt-r b{font-size:20px}
+  .art.short .art-f{height:72px}.art.short{margin-bottom:10px}.sc-n span{font-size:15px}.pt-r small{display:none}.clist.tight li{padding:5px 0}.clist.tight p{font-size:15px;line-height:1.38}.sum>div{padding:7px 0}.t-v{font-size:40px}.note{margin-top:6px}
+  .pk.row .pk-box{padding:7px 40px 7px 12px}.pk-box{padding:9px 12px 8px}.sum dd{gap:4px}.s-opt,.s-op,.s-noop{font-size:14.5px;padding:2px 9px}.t-v{font-size:36px}.tot-card{margin-top:10px}.cta-wrap{margin-top:8px}
+  .sc-in{padding:4px 0 6px}.art.short{margin-bottom:8px}

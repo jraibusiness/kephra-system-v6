@@ -1,0 +1,201 @@
+
+// ——— Proposta Laura: conteúdo revisado ———
+Object.assign(I, {
+  box: '<path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/>',
+  snow: '<path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5 12 7l2.5-2.5M9.5 19.5 12 17l2.5 2.5"/>',
+  plus: '<circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/>',
+  home: '<path d="M4 11l8-6.5 8 6.5M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/>',
+  coin: '<circle cx="12" cy="12" r="8.5"/><path d="M14.5 9.5c-.5-.9-1.5-1.3-2.5-1.3-1.4 0-2.5.8-2.5 1.9 0 2.6 5 1.3 5 3.9 0 1.1-1.1 1.9-2.5 1.9-1.1 0-2.1-.5-2.6-1.4M12 6.8v1.4M12 15.8v1.4"/>',
+  repeat: '<path d="M4 12a8 8 0 0 1 13.7-5.6M20 4v4h-4M20 12a8 8 0 0 1-13.7 5.6M4 20v-4h4"/>',
+  cap: '<path d="M2.5 9.5 12 5l9.5 4.5L12 14z"/><path d="M6.5 11.5V16c1.5 1.6 3.5 2.4 5.5 2.4s4-.8 5.5-2.4v-4.5M21.5 9.5V14"/>',
+  hotel: '<path d="M4 20V5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5V20M2.5 20h19M9 8h1.5M13.5 8H15M9 11.5h1.5M13.5 11.5H15M10.5 20v-4h3v4"/>',
+});
+
+const IMG = (id) => 'data:image/jpeg;base64,' + fs.readFileSync(`${__dirname}/../met/hd/${id}.jpg`).toString('base64');
+const ART = {
+  cezanne: { src: IMG('435883'), pos: '50% 55%', cap: 'Paul Cézanne · Natureza-morta com maçãs e peras, c. 1891–92', alt: 'Pintura de Paul Cézanne: maçãs e peras sobre uma mesa' },
+  flegel: { src: IMG('436305'), pos: '50% 60%', cap: 'Georg Flegel · Natureza-morta, c. 1625–30', alt: 'Pintura de Georg Flegel: pão, limão, cálice de vinho e jarra sobre a mesa' },
+  rousseau: { src: IMG('437513'), pos: '55% 52%', cap: 'Philippe Rousseau · Natureza-morta com presunto, década de 1870', alt: 'Pintura de Philippe Rousseau: mesa posta com presunto, pão e vinho' },
+  renoir: { src: IMG('437429'), pos: '50% 46%', cap: 'Auguste Renoir · Natureza-morta com pêssegos, 1881', alt: 'Pintura de Auguste Renoir: travessa com pêssegos sobre toalha branca' },
+  sorgh: { src: IMG('437703'), pos: '50% 62%', cap: 'Hendrick Sorgh · Uma cozinha, c. 1643', alt: 'Pintura de Hendrick Sorgh: interior de uma cozinha com duas cozinheiras' },
+};
+const art = (k, i, x = '') => `<figure class="art rv ${x}" style="--i:${i}"><div class="art-f"><img src="${ART[k].src}" alt="${ART[k].alt}" style="object-position:${ART[k].pos}" decoding="async"></div><figcaption>${ART[k].cap} · <span class="cr">The Met, domínio público</span></figcaption></figure>`;
+
+const brl2 = (n) => 'R$ ' + n.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const LOC = { R: { nome: 'Na residência da cliente', curto: 'Na minha residência' }, C: { nome: 'Na cozinha da Caçarola', curto: 'Na cozinha da Caçarola' } };
+const FREQ = { S: { nome: 'Semanal', desc: '5 almoços + 1 travessa' }, Q: { nome: 'Quinzenal', desc: '10 almoços + 2 travessas' } };
+const PRECO = { R: { S: [200, 250], Q: [300, 350] }, C: { S: [300, 350], Q: [400, 450] } };
+
+const slides = [];
+const add = (id, title, cls, body) => slides.push({ id, title, cls, body });
+
+add('capa', 'Capa', 'red cover', () => `
+  <img class="cover-pot" src="${pot.redSoft}" alt="">
+  <div class="cover-logo rv" style="--i:0"><img src="${logo.white}" alt="Caçarola Personal Chef"></div>
+  <div class="cover-body">
+    <div class="eyebrow rv" style="--i:1">Proposta de serviço</div>
+    <h1 class="rv long" style="--i:2">Refeições <span>personalizadas</span></h1>
+    <div class="hrule rv" style="--i:3"></div>
+    <p class="rv" style="--i:4">Preparo de refeições para a Laura<br>Chef Mariana · novembro de 2026</p>
+  </div>
+  <a class="swipe rv" style="--i:5" href="#apresentacao">Deslize para o lado <span aria-hidden="true">→</span></a>`);
+
+add('apresentacao', 'Apresentação', '', () => `
+  ${art('cezanne', 0)}
+  <div class="kicker rv" style="--i:1"><b>—</b><span class="rule"></span><span>Apresentação</span></div>
+  <h2 class="quote rv" style="--i:2">Uma rotina mais prática, <em>com comida de verdade,</em> feita do zero, com técnica e cuidado.</h2>`);
+
+add('caçarola', 'A Caçarola', '', () => `
+  <div class="kicker rv" style="--i:0"><b>01</b><span class="rule"></span><span>A Caçarola</span></div>
+  <h2 class="rv" style="--i:1">Gastronomia artesanal, <em>pela chef Mariana.</em></h2>
+  <p class="body rv j" style="--i:2">A Caçarola é uma marca de gastronomia artesanal, idealizada e conduzida pela chef Mariana.</p>
+  <dl class="facts">
+    ${[
+      ['cap', 'Formação', 'Gastronomia pela PUC-PR'],
+      ['cal', 'Na área desde', '2015, com experiência em cozinhas profissionais'],
+      ['hotel', 'Hotel Unique · São Paulo', 'Chef de Partie / Garde Manger, entre 2022 e 2023'],
+    ].map((f, i) => `<div class="rv" style="--i:${i + 3}"><span class="ico">${ic(f[0])}</span><dt>${f[1]}</dt><dd>${f[2]}</dd></div>`).join('')}
+  </dl>`);
+
+add('trabalho', 'O trabalho', '', () => `
+  ${art('flegel', 0)}
+  <div class="kicker rv" style="--i:1"><b>02</b><span class="rule"></span><span>O trabalho</span></div>
+  <p class="lead rv j" style="--i:2">O trabalho combina <em>técnica, organização, seleção criteriosa de ingredientes</em> e preparações artesanais, pensadas de acordo com a rotina e as preferências de cada cliente.</p>
+  <p class="body rv j" style="--i:3">As preparações são planejadas para funcionar bem <b>tanto no consumo fresco quanto no congelamento</b>.</p>`);
+
+add('escopo', 'Escopo do serviço', '', () => `
+  ${art('rousseau', 0, 'short')}
+  <div class="kicker rv" style="--i:1"><b>03</b><span class="rule"></span><span>Escopo do serviço</span></div>
+  <h2 class="rv h-sm" style="--i:2">Exclusiva para a Laura, <em>para uma pessoa.</em></h2>
+  <div class="scope">
+    ${['S', 'Q'].map((f, i) => `<div class="sc-card rv" style="--i:${i + 3}"><span class="sc-k">Produção ${FREQ[f].nome.toLowerCase()}</span>
+      <div class="sc-n"><b>${f === 'S' ? 5 : 10}</b><span>refeições individuais para almoço</span></div>
+      <div class="sc-n"><b>${f === 'S' ? 1 : 2}</b><span>${f === 'S' ? 'travessa' : 'travessas'} para jantar</span></div></div>`).join('')}
+  </div>`);
+
+add('detalhes', 'Escopo: detalhes', '', () => `
+  <div class="kicker rv" style="--i:0"><b>03</b><span class="rule"></span><span>Escopo do serviço</span></div>
+  <h2 class="rv" style="--i:1">Planejado <em>para a sua rotina.</em></h2>
+  <ul class="clist">
+    ${[
+      ['cloche', 'Travessa', 'A travessa é fornecida pela cliente, no tamanho de sua preferência.'],
+      ['menu', 'Cardápio', 'O cardápio será planejado previamente, considerando preferências, rotina e necessidades da cliente.'],
+      ['plus', 'Lanches', 'Lanches poderão ser incluídos mediante solicitação e orçamento à parte.'],
+    ].map((x, i) => `<li class="rv" style="--i:${i + 2}"><span class="ico">${ic(x[0])}</span><div><strong>${x[1]}</strong><p>${x[2]}</p></div></li>`).join('')}
+  </ul>`);
+
+add('inclui', 'O serviço inclui', '', () => `
+  <div class="kicker rv" style="--i:0"><b>04</b><span class="rule"></span><span>O serviço inclui</span></div>
+  <h2 class="rv" style="--i:1">Do planejamento <em>à cozinha organizada.</em></h2>
+  <ul class="ilist">
+    ${[
+      ['menu', 'Planejamento e organização do cardápio personalizado'],
+      ['flame', 'Pré-preparo e execução das preparações'],
+      ['box', 'Porcionamento e organização das refeições'],
+      ['snow', '<span class="nb">Acondicionamento e</span> armazenamento adequados'],
+      ['clean', 'Higienização e organização da cozinha após a produção'],
+    ].map((x, i) => `<li class="rv" style="--i:${i + 2}"><span class="ico">${ic(x[0])}</span><span>${x[1]}</span></li>`).join('')}
+  </ul>`);
+
+const ptable = (loc, start) => `
+  <div class="ptable rv" style="--i:${start}">
+    <div class="pt-top"><span></span><span>Personal shopper</span></div>
+    <div class="pt-h"><span>Frequência</span><span>Sem</span><span>Com</span></div>
+    ${['S', 'Q'].map((f) => `<div class="pt-r"><span>${FREQ[f].nome}<small>${FREQ[f].desc}</small></span><b>${brl2(PRECO[loc][f][0])}</b><b>${brl2(PRECO[loc][f][1])}</b></div>`).join('')}
+  </div>`;
+add('mod-casa', 'Modalidade 1: na residência', '', () => `
+  ${art('renoir', 0, 'short')}
+  <div class="kicker rv" style="--i:1"><b>05</b><span class="rule"></span><span>Modalidades e investimento</span></div>
+  <h2 class="rv h-sm" style="--i:2"><span class="mnum">1.</span> Produção <em>na residência da cliente.</em></h2>
+  ${ptable('R', 3)}
+  <p class="note rv" style="--i:4">Os valores correspondem à mão de obra e à modalidade de atendimento escolhida.</p>`);
+
+add('mod-cacarola', 'Modalidade 2: na cozinha da Caçarola', '', () => `
+  ${art('sorgh', 0, 'short')}
+  <div class="kicker rv" style="--i:1"><b>05</b><span class="rule"></span><span>Modalidades e investimento</span></div>
+  <h2 class="rv h-sm" style="--i:2"><span class="mnum">2.</span> Produção <em>na cozinha da Caçarola.</em></h2>
+  ${ptable('C', 3)}
+  <p class="note rv" style="--i:4">Ingredientes pagos à parte, nas duas modalidades.</p>`);
+
+add('personal-shopper', 'Personal shopper', '', () => `
+  <div class="kicker rv" style="--i:0"><b>06</b><span class="rule"></span><span>Personal shopper</span></div>
+  <h2 class="rv" style="--i:1">Com ou sem <em>personal shopper.</em></h2>
+  <div class="ps">
+    <div class="ps-c on rv" style="--i:2"><span class="ico">${ic('cart')}</span><div><strong>Com personal shopper</strong><p>A chef prepara a lista, seleciona e compra os ingredientes e organiza o transporte até o local de produção.</p></div></div>
+    <div class="ps-c rv" style="--i:3"><span class="ico">${ic('menu')}</span><div><strong>Sem personal shopper</strong><p>A cliente recebe a lista antecipadamente e disponibiliza os ingredientes necessários.</p></div></div>
+  </div>`);
+
+add('escolha', 'Monte a sua escolha', '', () => `
+  <div class="kicker rv" style="--i:0"><b>07</b><span class="rule"></span><span>Sua escolha</span></div>
+  <h2 class="rv" style="--i:1">Monte <em>a sua escolha.</em></h2>
+  <fieldset class="rv" style="--i:2"><legend>Onde</legend>
+    <div class="pick1">
+      ${['R', 'C'].map((k) => `<label class="pk row"><input type="radio" name="loc" id="l${k}" value="${k}"><span class="pk-box"><span class="pk-n sm">${LOC[k].nome}</span><span class="pk-k">a partir de ${brl2(PRECO[k].S[0])}</span><span class="pk-tick">${ic('check', '#fff', 14)}</span></span></label>`).join('')}
+    </div>
+  </fieldset>
+  <fieldset class="rv" style="--i:3"><legend>Frequência</legend>
+    <div class="pick2">
+      ${['S', 'Q'].map((k) => `<label class="pk"><input type="radio" name="freq" id="f${k}" value="${k}"><span class="pk-box"><span class="pk-n sm">${FREQ[k].nome}</span><span class="pk-k">${FREQ[k].desc}</span><span class="pk-tick">${ic('check', '#fff', 14)}</span></span></label>`).join('')}
+    </div>
+  </fieldset>
+  <fieldset class="rv" style="--i:4"><legend>Compras</legend>
+    <label class="tg"><input type="checkbox" id="ps" value="ps"><span class="tg-box"><span class="tg-n">Personal shopper</span><span class="tg-v">+ R$ 50,00 em qualquer modalidade</span><span class="tg-sw" aria-hidden="true"></span></span></label>
+  </fieldset>`);
+
+// Combinações (resumo sem JavaScript, via CSS :has)
+const combos = [];
+for (const l of ['R', 'C']) for (const f of ['S', 'Q']) for (const p of [0, 1]) combos.push({ key: `${l}${f}${p}`, l, f, p, v: PRECO[l][f][p] });
+const waMsg = (c) => WA_BASE + encodeURIComponent(`Olá, Mariana! Quero seguir com a proposta de refeições personalizadas.\n\nLocal: ${LOC[c.l].nome}\nFrequência: ${FREQ[c.f].nome} (${FREQ[c.f].desc})\nPersonal shopper: ${c.p ? 'sim' : 'não'}\nValor: ${brl2(c.v)} (mão de obra; ingredientes à parte)`);
+const WA_GENERIC = WA_BASE + encodeURIComponent('Olá, Mariana! Recebi a proposta de refeições personalizadas e gostaria de conversar.');
+
+add('resumo', 'Resumo da escolha', '', () => `
+  <div class="kicker rv" style="--i:0"><b>07</b><span class="rule"></span><span>Sua escolha</span></div>
+  <h2 class="rv" style="--i:1">Resumo <em>da sua escolha.</em></h2>
+  <dl class="sum rv" style="--i:2">
+    <div><dt>Onde</dt><dd><span class="s-none">Não selecionado</span>${['R', 'C'].map((k) => `<span class="s-opt" data-o="l${k}">${LOC[k].nome}</span>`).join('')}</dd></div>
+    <div><dt>Frequência</dt><dd><span class="s-none2">Não selecionada</span>${['S', 'Q'].map((k) => `<span class="s-opt" data-o="f${k}">${FREQ[k].nome} · ${FREQ[k].desc}</span>`).join('')}</dd></div>
+    <div><dt>Personal shopper</dt><dd><span class="s-noop">Sem personal shopper</span><span class="s-op" data-op="ps">Com personal shopper</span></dd></div>
+  </dl>
+  <div class="tot-card rv" style="--i:3" aria-live="polite">
+    <div class="tot tot-none"><span class="t-h">Valor</span><span class="t-msg">Escolha onde e com que frequência no slide anterior.</span></div>
+    ${combos.map((c) => `<div class="tot" data-k="${c.key}"><span class="t-h">Valor da modalidade</span><span class="t-v">${brl2(c.v)}</span><span class="t-s">Mão de obra · ingredientes pagos à parte</span></div>`).join('')}
+    <div class="tot tot-js" hidden><span class="t-h">Valor da modalidade</span><span class="t-v" id="jsv"></span><span class="t-s">Mão de obra · ingredientes pagos à parte</span></div>
+  </div>
+  <div class="cta-wrap rv" style="--i:4">
+    <a class="wa-btn wa-none" href="${WA_GENERIC}" target="_blank" rel="noopener">${waIcon(RED)}<span><small>Fale com a Mariana</small>WhatsApp ${WHATS}</span></a>
+    ${combos.map((c) => `<a class="wa-btn wa-k" data-w="${c.key}" href="${waMsg(c)}" target="_blank" rel="noopener">${waIcon(RED)}<span><small>Enviar minha escolha</small>pelo WhatsApp</span></a>`).join('')}
+    <a class="wa-btn wa-js" id="wajs" hidden href="${WA_GENERIC}" target="_blank" rel="noopener">${waIcon(RED)}<span><small>Enviar minha escolha</small>pelo WhatsApp</span></a>
+  </div>`);
+
+add('condicoes', 'Condições importantes', '', () => `
+  <div class="kicker rv" style="--i:0"><b>08</b><span class="rule"></span><span>Condições importantes</span></div>
+  <h2 class="rv" style="--i:1">Condições <em>importantes.</em></h2>
+  <ul class="clist tight">
+    ${[
+      ['coin', 'Ingredientes', 'Os ingredientes não estão incluídos nos valores das modalidades e serão pagos separadamente pela cliente.'],
+      ['box', 'Embalagens', 'Embalagens e materiais especiais, quando necessários, serão combinados e cobrados à parte.'],
+      ['plus', 'Lanches', 'Lanches não fazem parte do pacote principal e serão orçados conforme a solicitação.'],
+      ['repeat', 'Alinhamento', 'Quantidades, cardápio e detalhes de produção serão alinhados antes de cada ciclo.'],
+      ['cal', 'Contratação', 'A contratação poderá ser semanal ou quinzenal; não há modalidade mensal nesta proposta.'],
+    ].map((x, i) => `<li class="rv" style="--i:${i + 2}"><span class="ico">${ic(x[0])}</span><div><p>${x[2]}</p></div></li>`).join('')}
+  </ul>`);
+
+add('fim', 'Encerramento', 'red closing', () => `
+  <img class="cover-pot" src="${pot.redSoft}" alt="">
+  <div class="close-in">
+    <img class="close-logo rv" style="--i:0" src="${logo.white}" alt="Caçarola Personal Chef">
+    <p class="motto rv" style="--i:1">Comida de verdade, feita com carinho e técnica.</p>
+    <div class="hrule rv" style="--i:2"></div>
+    <div class="sig rv" style="--i:3">Chef Mariana · Gastronomia PUC-PR</div>
+    <a class="wa-light rv" style="--i:4" href="${WA_GENERIC}" target="_blank" rel="noopener">${waIcon('#fff')}<span><small>Fale comigo no WhatsApp</small>${WHATS}</span></a>
+  </div>`);
+
+// CSS das combinações
+const has = (sel, on) => (on ? `:has(${sel}:checked)` : `:not(:has(${sel}:checked))`);
+const comboCss = [
+  ...combos.map((c) => `.deck:has(#l${c.l}:checked):has(#f${c.f}:checked)${has('#ps', c.p)} .tot[data-k="${c.key}"],.deck:has(#l${c.l}:checked):has(#f${c.f}:checked)${has('#ps', c.p)} .wa-k[data-w="${c.key}"]{display:flex}`),
+  '.deck:has(input[name=loc]:checked):has(input[name=freq]:checked) .tot-none,.deck:has(input[name=loc]:checked):has(input[name=freq]:checked) .wa-none{display:none}',
+  '.deck:has(input[name=loc]:checked) .s-none,.deck:has(input[name=freq]:checked) .s-none2{display:none}',
+  ...['lR', 'lC', 'fS', 'fQ'].map((k) => `.deck:has(#${k}:checked) .s-opt[data-o="${k}"]{display:inline-flex}`),
+  '.deck:has(#ps:checked) .s-op[data-op="ps"]{display:inline-flex}.deck:has(#ps:checked) .s-noop{display:none}',
+].join('\n');

@@ -1,0 +1,4 @@
+  .art-f{height:clamp(120px,25svh,200px)}.art{margin-bottom:14px}.quote{font-size:clamp(26px,7.4vw,36px)}.lead{font-size:18px}
+  .pt-r{padding:9px 0}.ps-c{padding:13px}.ps-c p{font-size:15.5px}.sc-n b{font-size:34px}
+  .art.short .art-f{height:clamp(104px,19svh,160px)}.sc-card{padding:8px 12px}.sc-n b{font-size:26px}.clist.tight li{padding:7px 0}.clist.tight p{font-size:15.5px}.pk.row .pk-box{padding:9px 44px 9px 12px}
+  .art.short .art-f{height:clamp(96px,17svh,150px)}

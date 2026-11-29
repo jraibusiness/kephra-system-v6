@@ -1,0 +1,16 @@
+const N = slides.length;
+const pad = (n) => String(n).padStart(2, '0');
+
+const renderSlide = (s, i) => {
+  const n = i + 1, red = /\bred\b/.test(s.cls);
+  const prev = i > 0 ? `<a class="nav prev" href="#${slides[i - 1].id}" aria-label="Anterior: ${slides[i - 1].title}">‹</a>` : '<span class="nav ghost"></span>';
+  const next = i < N - 1 ? `<a class="nav next" href="#${slides[i + 1].id}" aria-label="Próximo: ${slides[i + 1].title}">›</a>` : `<a class="nav next" href="#${slides[0].id}" aria-label="Voltar ao início">↺</a>`;
+  const seg = slides.map((_, k) => `<i class="${k === i ? 'on' : k < i ? 'past' : ''}"></i>`).join('');
+  return `
+<section class="slide ${s.cls}" id="${s.id}" aria-roledescription="slide" aria-label="${n} de ${N}: ${s.title}">
+  ${s.cls.includes('cover') ? '' : `<header class="sh"><span class="lg ${red ? 'lg-w' : 'lg-r'}" role="img" aria-label="Caçarola Personal Chef"></span><span class="sh-r">Ceia de Natal · <b>${pad(n)}</b> / ${pad(N)}</span></header>`}
+  <div class="sc"><div class="sc-in">${s.body()}</div></div>
+  <footer class="sf">${prev}<div class="seg" aria-hidden="true">${seg}</div>${next}</footer>
+</section>`;
+};
+

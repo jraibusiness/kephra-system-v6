@@ -1,0 +1,21 @@
+  // Resumo calculado (reforço ao CSS, para navegadores sem :has)
+  try{
+    var PR={R:{S:[200,250],Q:[300,350]},C:{S:[300,350],Q:[400,450]}},LN={R:'Na residência da cliente',C:'Na cozinha da Caçarola'},FN={S:['Semanal','5 almoços + 1 travessa'],Q:['Quinzenal','10 almoços + 2 travessas']};
+    var fmt=function(n){return 'R$ '+n.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})};
+    var wajs=document.getElementById('wajs'),totjs=deck.querySelector('.tot-js'),tn=deck.querySelector('.tot-none'),wn=deck.querySelector('.wa-none');
+    var supportsHas=window.CSS&&CSS.supports&&CSS.supports('selector(:has(*))');
+    function calc(){
+      if(supportsHas)return;
+      var l=deck.querySelector('input[name=loc]:checked'),f=deck.querySelector('input[name=freq]:checked'),p=document.getElementById('ps').checked;
+      deck.classList.add('js-calc');
+      [].forEach.call(deck.querySelectorAll('.s-opt'),function(s){var on=(l&&s.dataset.o==='l'+l.value)||(f&&s.dataset.o==='f'+f.value);s.style.display=on?'inline-flex':'none'});
+      deck.querySelector('.s-none').style.display=l?'none':'';deck.querySelector('.s-none2').style.display=f?'none':'';
+      deck.querySelector('.s-op').style.display=p?'inline-flex':'none';deck.querySelector('.s-noop').style.display=p?'none':'';
+      if(!l||!f){totjs.hidden=true;wajs.hidden=true;tn.classList.add('show');wn.classList.add('show');return}
+      tn.classList.remove('show');wn.classList.remove('show');
+      var v=PR[l.value][f.value][p?1:0];
+      document.getElementById('jsv').textContent=fmt(v);totjs.hidden=false;
+      wajs.href='${WA_BASE}'+encodeURIComponent('Olá, Mariana! Quero seguir com a proposta de refeições personalizadas.\\n\\nLocal: '+LN[l.value]+'\\nFrequência: '+FN[f.value][0]+' ('+FN[f.value][1]+')\\nPersonal shopper: '+(p?'sim':'não')+'\\nValor: '+fmt(v)+' (mão de obra; ingredientes à parte)');wajs.hidden=false;
+    }
+    [].forEach.call(deck.querySelectorAll('input'),function(i){i.addEventListener('change',calc)});calc();
+  }catch(e){}

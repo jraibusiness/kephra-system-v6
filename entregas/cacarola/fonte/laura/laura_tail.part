@@ -1,0 +1,24 @@
+
+// ——— Sem linhas órfãs: espaços inseparáveis ———
+const NB = ' ';
+const fix = (t) => t
+  .replace(/(\d)\s+(?=[^\s<])/g, '$1' + NB)
+  .replace(/R\$\s+/g, 'R$' + NB)
+  .replace(/\s+([–—·+])\s+/g, NB + '$1 ')
+  .replace(/(^|\s)([aeoàéAEO]|de|da|do|em|no|na|um|ao|os|as|e|à)\s+/g, (m, p, w) => p + w + NB);
+const parts = html.split(/(<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<[^>]+>)/);
+const fixed = parts.map((p) => (p.startsWith('<') ? p : fix(p)));
+for (let i = 0; i < fixed.length - 1; i++) {
+  const t = fixed[i];
+  if (t.startsWith('<') || !/\S/.test(t)) continue;
+  let k = i + 1; while (k < fixed.length && (fixed[k] === '' || /^<\/(em|b|i|span)>$/.test(fixed[k]))) k++;
+  if (!/^<\/(p|strong|small|h[1-4]|li|dd|dt|div|span|a|aside|legend)>$/.test(fixed[k] || '')) continue;
+  const m = t.match(/^([\s\S]*\S)\s+(\S+\s*)$/);
+  if (m && (m[1].split(/\s/).pop().length + m[2].length) <= 24) fixed[i] = m[1] + NB + m[2];
+  else if (/^\s+\S+\s*$/.test(t) && /^<\/(i|b|em|span|strong)>$/.test(fixed[i - 1] || '')) fixed[i] = t.replace(/^\s+/, NB);
+}
+for (let i = 0; i < fixed.length; i++) { if (!fixed[i].startsWith('<')) fixed[i] = fixed[i].replace(/([\p{L}]+(?:-[\p{L}]+)+)/gu, '<span class="nb">$1</span>'); }
+let jn = 0;
+const out = fixed.join('').replace(/class="([^"]*\bj)"/g, (m, c) => `class="${c}" data-j="${jn++}"`);
+fs.writeFileSync('Proposta_Cacarola_Ceia_de_Natal.html', out);
+console.log('ok', N, 'slides', (out.length / 1024).toFixed(0) + 'KB');
