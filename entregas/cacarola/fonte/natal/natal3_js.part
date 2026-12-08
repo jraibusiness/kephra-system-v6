@@ -1,0 +1,8 @@
+  // Menu de seções: realça a seção atual e rola só a barra (nunca a página)
+  try{
+    var tns=document.getElementById('tns'),tl=[].slice.call(tns.querySelectorAll('a')),cur='';
+    var navOf=function(i){for(var k=i;k>=0;k--){var a=slides[k].getAttribute('data-nav');if(a)return a}return ''};
+    var upd=function(){var n=navOf(idx());if(n===cur)return;cur=n;tl.forEach(function(a){var on=a.getAttribute('data-nav')===n;a.classList.toggle('on',on);if(on){var l=a.offsetLeft-tns.clientWidth/2+a.offsetWidth/2;tns.scrollTo({left:Math.max(0,l),behavior:'smooth'})}})};
+    deck.addEventListener('scroll',upd,{passive:true});upd();
+    tl.forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();go(slides.indexOf(document.getElementById(a.getAttribute('href').slice(1))))})});
+  }catch(e){}
