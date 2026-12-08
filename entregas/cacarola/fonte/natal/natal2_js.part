@@ -1,0 +1,23 @@
+  // Pedido: quantidades, total, sinal e mensagem do WhatsApp
+  try{
+    d.classList.add('js');
+    var fmt=function(n){return 'R$ '+n.toLocaleString('pt-BR',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})};
+    var qty={},steps=[].slice.call(document.querySelectorAll('.step')),send=document.getElementById('send'),chip=document.getElementById('cartchip');
+    function info(id){for(var i=0;i<steps.length;i++)if(steps[i].dataset.id===id)return steps[i].dataset}
+    function render(){
+      var tot=0,n=0,h='',L=[];
+      steps.forEach(function(s){var q=qty[s.dataset.id]||0;s.querySelector('.st-q').textContent=q;s.classList.toggle('has',q>0)});
+      Object.keys(qty).forEach(function(id){var q=qty[id];if(!q)return;var x=info(id),p=+x.p,kg=x.kg==='1',v=p*q;tot+=v;n++;var qs=kg?q+' kg':q+' un.';
+        h+='<div class="ln"><span>'+x.n+'<small>'+qs+' × '+fmt(p)+(kg?'/kg':'')+'</small></span><b>'+fmt(v)+'</b></div>';L.push('• '+qs+' — '+x.n+': '+fmt(v))});
+      document.getElementById('lines').innerHTML=h||'<p class="empty">Toque em <b>+</b> nos pratos e sobremesas para montar o seu pedido.</p>';
+      document.getElementById('tt').textContent=fmt(tot);document.getElementById('ts').textContent=fmt(tot/2);
+      chip.querySelector('b').textContent=n;chip.querySelector('span').textContent=fmt(tot);chip.classList.toggle('show',n>0);
+      var ent=document.querySelector('input[name=ent]:checked').value,pag=document.querySelector('input[name=pag]:checked').value,nome=document.getElementById('nome').value.trim();
+      if(n){send.href='${WA_BASE}'+encodeURIComponent('Olá! Quero encomendar da Ceia de Natal Caçarola & Yellow Cake 🎄'+(nome?'\\nNome: '+nome:'')+'\\n\\n'+L.join('\\n')+'\\n\\nTotal: '+fmt(tot)+'\\nSinal (50%): '+fmt(tot/2)+'\\nEntrega (24/12, até 14h): '+ent+'\\nPagamento: '+pag);document.getElementById('sendk').textContent='Enviar meu pedido'}
+      else{send.href='${WA_GENERIC}';document.getElementById('sendk').textContent='Fale com a Mariana'}
+    }
+    steps.forEach(function(s){s.querySelector('.st-p').addEventListener('click',function(){qty[s.dataset.id]=(qty[s.dataset.id]||0)+1;render()});s.querySelector('.st-m').addEventListener('click',function(){qty[s.dataset.id]=Math.max(0,(qty[s.dataset.id]||0)-1);render()})});
+    [].forEach.call(document.querySelectorAll('#pedido input'),function(i){i.addEventListener('input',render);i.addEventListener('change',render)});
+    chip.addEventListener('click',function(e){e.preventDefault();go(slides.indexOf(document.getElementById('pedido')))});
+    render();
+  }catch(e){}

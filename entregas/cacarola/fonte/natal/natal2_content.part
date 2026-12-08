@@ -1,0 +1,123 @@
+
+// ——— Ceia de Natal Caçarola & Yellow Cake: conteúdo (dados vêm de natal.js) ———
+const path = require('path');
+const CORAL = '#FF6974';
+const _src = fs.readFileSync(__dirname + '/natal.js', 'utf8');
+const { MENU, COMBOS } = new Function(_src.slice(_src.indexOf('const MENU = ['), _src.indexOf('const ALL =')) + '; return { MENU, COMBOS };')();
+const PF = (w, s = 'normal') => fs.readFileSync(path.join(__dirname, `node_modules/@fontsource/playfair-display/files/playfair-display-latin-${w}-${s}.woff2`)).toString('base64');
+const playfair = [[400, 'normal'], [600, 'normal'], [400, 'italic']].map(([w, s]) => `@font-face{font-family:"Playfair Display";font-style:${s};font-weight:${w};font-display:block;src:url(data:font/woff2;base64,${PF(w, s)}) format("woff2")}`).join('\n');
+const IMG = (k) => 'data:image/jpeg;base64,' + fs.readFileSync(path.join(__dirname, '../natal/img', k + '.jpg')).toString('base64');
+const WA_GENERIC = WA_BASE + encodeURIComponent('Olá! Vi o cardápio da Ceia de Natal Caçarola & Yellow Cake e gostaria de fazer uma encomenda.');
+Object.assign(I, {
+  gift: '<rect x="3.5" y="9" width="17" height="11.5" rx="1"/><path d="M2.5 9h19M12 9v11.5M12 9c-1.5-3.5-6-4-6-1.5S10 9 12 9zM12 9c1.5-3.5 6-4 6-1.5S14 9 12 9z"/>',
+  car: '<path d="M5 16V11.5L7 7h10l2 4.5V16"/><path d="M3.5 16h17v2.5h-17z"/><circle cx="7.5" cy="18.5" r="1.4"/><circle cx="16.5" cy="18.5" r="1.4"/>',
+  card: '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 14.5h4"/>',
+  bag: '<path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>',
+});
+const ycWord = (cls = '') => `<span class="yc-word ${cls}" role="img" aria-label="Yellow Cake">Yellow<b>Cake</b></span>`;
+const snow = () => `<div class="snow" aria-hidden="true">${Array.from({ length: 22 }, (_, i) => { const r = (n) => (Math.sin(i * 97.13 + n * 13.7) + 1) / 2; return `<i style="left:${(r(1) * 100).toFixed(1)}%;--s:${(2 + r(2) * 4).toFixed(1)}px;--o:${(0.35 + r(3) * 0.5).toFixed(2)};--t:${(9 + r(4) * 10).toFixed(1)}s;--d:${(-r(5) * 18).toFixed(1)}s;--x:${((r(6) - 0.5) * 80).toFixed(0)}px"></i>`; }).join('')}</div>`;
+const stepper = (it, kg) => `<div class="step" data-id="${it.id}" data-p="${it.p}" data-kg="${kg ? 1 : 0}" data-n="${it.n}${it.obs ? ` (${it.obs})` : ''}${it.peso ? ` (${it.peso})` : ''}"><button type="button" class="st-m" aria-label="Diminuir ${it.n}">−</button><output class="st-q">0</output><span class="st-u">${kg ? 'kg' : 'un.'}</span><button type="button" class="st-p" aria-label="Adicionar ${it.n}">+</button></div>`;
+
+const slides = [];
+const add = (id, title, cls, body) => slides.push({ id, title, cls, body });
+
+add('capa', 'Capa', 'red cover natal', () => `
+  ${snow()}
+  <div class="cover-logo rv" style="--i:0"><div class="logos"><img src="${logo.white}" alt="Caçarola Personal Chef"><span class="x">&amp;</span>${ycWord()}</div></div>
+  <div class="cover-body">
+    <div class="eyebrow rv" style="--i:1">✦ Uma collab especial ✦</div>
+    <h1 class="rv serif-h" style="--i:2">Ceia <span>de Natal</span></h1>
+    <div class="hrule rv" style="--i:3"></div>
+    <p class="rv" style="--i:4">Para deixar o seu Natal ainda mais saboroso.<br>Pedidos até 20/12 · entrega em 24/12</p>
+  </div>
+  <a class="swipe rv" style="--i:5" href="#historia">Deslize para o lado <span aria-hidden="true">→</span></a>`);
+
+add('historia', 'Nossa história', '', () => `
+  <div class="kicker rv" style="--i:0"><b>✦</b><span class="rule"></span><span>Nossa história</span></div>
+  <h2 class="serif-h2 rv" style="--i:1">Um Natal,<br>duas histórias<br>e <em class="co">o mesmo amor<br>pela gastronomia.</em></h2>
+  <p class="body rv" style="--i:2">Depois de <b>mais de 15 anos de amizade</b>, encontros, experiências e caminhos que nos levaram a cidades diferentes, chegou a hora de unir novamente nossos talentos em um projeto muito especial.</p>`);
+
+add('historia-2', 'Nossa história (continuação)', '', () => `
+  <div class="duo rv" style="--i:0"><div class="d1"><img src="${logo.white}" alt="Caçarola Personal Chef"><small>Pratos salgados</small></div><div class="d2">${ycWord('sm')}<small>Sobremesas</small></div></div>
+  <p class="body rv" style="--i:1">A <b>Yellow Cake Confeitaria</b> e a <b>Caçarola Gastronomia</b> se encontram para preparar uma ceia de Natal completa, com entradas, pratos quentes e sobremesas, tudo feito artesanalmente, com ingredientes selecionados, cuidado em cada detalhe e muito amor pelo que fazemos.</p>
+  <p class="body rv" style="--i:2">Nosso desejo é levar até a sua mesa mais do que uma refeição: tranquilidade, sabor e a alegria de aproveitar o que realmente importa nesta época tão especial: <em>estar perto de quem amamos.</em></p>`);
+
+add('magia', 'Viva a magia do Natal', 'red natal', () => `
+  ${snow()}
+  <p class="lead-w rv" style="--i:0">Deixe os preparativos com a gente e reserve seu tempo para viver a magia do Natal.</p>
+  <div class="sig3 rv" style="--i:1"><span>Mais tempo para estar junto.</span><span>Mais sabor para celebrar.</span><span>Mais carinho em cada detalhe.</span></div>`);
+
+add('info', 'Encomendas e entrega', '', () => `
+  <div class="kicker rv" style="--i:0"><b>✦</b><span class="rule"></span><span>Antes de escolher</span></div>
+  <h2 class="serif-h2 rv" style="--i:1">Datas <em>importantes.</em></h2>
+  <dl class="facts">
+    ${[['cal', 'Encomendas', 'Até 20/12, às 12h, ou enquanto houver disponibilidade'], ['gift', 'Entregas', 'Em 24/12, até as 14h'], ['guests', 'Rendimento', 'Doces e salgados servem de 10 a 12 pessoas'], ['bag', 'Por quilo', 'Arroz, salpicão, maionese e farofa']].map((f, i) => `<div class="rv" style="--i:${i + 2}"><span class="ico">${ic(f[0])}</span><dt>${f[1]}</dt><dd>${f[2]}</dd></div>`).join('')}
+  </dl>`);
+
+// Salgados: uma categoria por slide (acompanhamentos e farofa juntos)
+const salg = (it, kg, i) => `<li class="rv" style="--i:${i + 2}"><div class="it-top"><strong>${it.nh || it.n}</strong><b class="price">${brl(it.p)}${kg ? '<small>/kg</small>' : ''}</b></div>${it.peso || it.obs ? `<span class="peso">${it.peso || it.obs}</span>` : ''}<p>${it.d}</p>${stepper(it, kg)}</li>`;
+const M = Object.fromEntries(MENU.map((s) => [s.id, s]));
+let num = 0;
+const salgSlide = (id, titulo, secs) => { num++; const n = String(num).padStart(2, '0'); add(id, titulo, '', () => `
+  <div class="kicker rv" style="--i:0"><b>${n}</b><span class="rule"></span><span>Caçarola Gastronomia</span></div>
+  <h2 class="serif-h2 rv" style="--i:1">${titulo}</h2>
+  ${secs.some((s) => s.kg) ? '<p class="note rv" style="--i:1">Valores por quilo.</p>' : ''}
+  <ul class="menu">${secs.flatMap((s) => s.itens.map((it) => [it, s.kg])).map(([it, kg], i) => salg(it, kg, i)).join('')}</ul>`); };
+salgSlide('carnes', 'Carnes', [M.carnes]);
+salgSlide('quentes', 'Pratos quentes', [M.quentes]);
+salgSlide('acomp', 'Acompanhamentos', [M.acomp]);
+salgSlide('farofa', 'Farofa', [M.farofa]);
+salgSlide('tortas', 'Tortas salgadas', [M.tortas]);
+
+add('doces', 'Sobremesas Yellow Cake', 'red coral natal', () => `
+  ${snow()}
+  <div class="close-in">
+    <div class="eyebrow rv" style="--i:0">Sobremesas assinadas pela</div>
+    <div class="rv" style="--i:1">${ycWord('big')}</div>
+    <div class="hrule rv" style="--i:2"></div>
+    <p class="lead-w rv" style="--i:3">Seis sobremesas para fechar a ceia com chave de ouro.</p>
+  </div>`);
+M.doces.itens.forEach((it, k) => add('doce-' + it.id, it.n, 'yc-s', () => `
+  <figure class="dimg rv" style="--i:0"><img src="${IMG(it.img)}" alt="${it.n}" decoding="async"><span class="ds-price">${brl(it.p)}</span></figure>
+  <div class="kicker co rv" style="--i:1"><b>${k + 1}/6</b><span class="rule"></span><span>Yellow Cake</span></div>
+  <h2 class="ds-h rv" style="--i:2">${it.nh || it.n}</h2>
+  <p class="body ds-p rv" style="--i:3">${it.d}</p>
+  <div class="rv" style="--i:4">${stepper(it, false)}</div>`));
+
+add('combos', 'Combos especiais', '', () => `
+  <div class="kicker rv" style="--i:0"><b>✦</b><span class="rule"></span><span>Caçarola &amp; Yellow Cake</span></div>
+  <h2 class="serif-h2 rv" style="--i:1">Combos <em>especiais.</em></h2>
+  <div class="combos">${COMBOS.map((c, i) => `<article class="combo rv" style="--i:${i + 2}"><div class="cb-top"><span class="cb-n">${c.n}</span><b class="cb-p">${brl(c.p)}</b></div><div class="cb-it"><span>${c.a}</span><span>${c.b}</span></div><div class="cb-f"><span class="cb-save">Economia de ${brl(c.sep - c.p)}</span>${stepper({ id: c.id, n: `${c.n}: ${c.a} + ${c.b}`, p: c.p }, false)}</div></article>`).join('')}</div>`);
+
+add('como', 'Como pedir', '', () => `
+  <div class="kicker rv" style="--i:0"><b>✦</b><span class="rule"></span><span>Encomendas, pagamento e entrega</span></div>
+  <h2 class="serif-h2 rv" style="--i:1">Como <em>pedir.</em></h2>
+  <ul class="clist">${[
+    ['cal', 'Encomendas', 'Pedidos até <b>20/12, às 12h</b>, ou enquanto houver disponibilidade.'],
+    ['card', 'Pagamento', '50% de sinal no ato do pedido e 50% na data da entrega. Pix, cartão de crédito ou débito; no cartão há acréscimo da taxa da operadora.'],
+    ['car', 'Entregas · 24/12', 'Até as 14h. Retirada no Bacacheri ou envio por Uber Flash, solicitado e pago pelo cliente.'],
+  ].map((x, i) => `<li class="rv" style="--i:${i + 2}"><span class="ico">${ic(x[0])}</span><div><strong>${x[1]}</strong><p>${x[2]}</p></div></li>`).join('')}</ul>`);
+
+add('pedido', 'Seu pedido', '', () => `
+  <div class="kicker rv" style="--i:0"><b>✦</b><span class="rule"></span><span>Seu pedido</span></div>
+  <h2 class="serif-h2 rv" style="--i:1">Resumo <em>do pedido.</em></h2>
+  <div class="cart rv" style="--i:2"><div id="lines"><p class="empty">Toque em <b>+</b> nos pratos e sobremesas para montar o seu pedido.</p></div></div>
+  <div class="tot-card cart-js rv" style="--i:3"><div class="trow"><span class="t-h">Total</span><span class="t-v" id="tt">R$ 0</span></div><div class="t-s">Sinal (50%) no pedido: <b id="ts">R$ 0</b></div></div>
+  <div class="cart-js rv" style="--i:4">
+    <div class="rad"><label><input type="radio" name="ent" value="Retirada no Bacacheri" checked><span>Retirada<small>Bacacheri</small></span></label><label><input type="radio" name="ent" value="Envio por Uber Flash (solicitado e pago pelo cliente)"><span>Uber Flash<small>pago por você</small></span></label></div>
+    <div class="rad"><label><input type="radio" name="pag" value="Pix" checked><span>Pix</span></label><label><input type="radio" name="pag" value="Cartão de crédito ou débito (com taxa da operadora)"><span>Cartão<small>+ taxa</small></span></label></div>
+    <input type="text" id="nome" autocomplete="name" placeholder="Seu nome">
+  </div>
+  <div class="cta-wrap rv" style="--i:5"><a class="wa-btn wa-none" id="send" href="${WA_GENERIC}" target="_blank" rel="noopener">${waIcon(RED)}<span><small id="sendk">Fale com a Mariana</small>Pedir pelo WhatsApp</span></a></div>`);
+
+add('fim', 'Encerramento', 'red closing natal', () => `
+  ${snow()}
+  <div class="close-in">
+    <div class="logos rv" style="--i:0"><img src="${logo.white}" alt="Caçarola Personal Chef"><span class="x">&amp;</span>${ycWord()}</div>
+    <p class="motto serif-m rv" style="--i:1">Garanta sua encomenda com antecedência e celebre o Natal com muito sabor!</p>
+    <div class="hrule rv" style="--i:2"></div>
+    <div class="sig rv" style="--i:3">Caçarola Gastronomia &amp; Yellow Cake</div>
+    <a class="wa-light rv" style="--i:4" href="${WA_GENERIC}" target="_blank" rel="noopener">${waIcon('#fff')}<span><small>Encomendas pelo WhatsApp</small>${WHATS}</span></a>
+  </div>`);
+
+const comboCss = '';
