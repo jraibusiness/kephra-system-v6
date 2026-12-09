@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>João Rocha · Maestro e Compositor · Portfólio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14110F;--paper:#F7F3EC;--gold:#B08D57;--gold2:#D9BE8C;--body:#3B3530;--muted:#8A8178;--line:rgba(20,17,15,.1);--g:clamp(22px,5vw,64px);--ease:cubic-bezier(.22,.61,.36,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:var(--paper);overscroll-behavior:none}
+body{font-family:Jost,system-ui,sans-serif;color:var(--ink);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.serif{font-family:"Cormorant Garamond",Georgia,serif}
+em{font-style:italic;color:var(--gold)}
+
+/* ——— trilho horizontal ——— */
+.deck{display:flex;height:100vh;height:100svh;width:100vw;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;overscroll-behavior-x:contain}
+.deck::-webkit-scrollbar{display:none}
+.slide{position:relative;flex:0 0 100vw;width:100vw;height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;overflow:hidden;background:var(--paper)}
+.slide.dark{background:var(--ink);color:var(--paper)}
+.slide:before{content:"";position:absolute;width:420px;height:420px;right:-230px;top:-210px;border-radius:50%;border:1px solid rgba(176,141,87,.18);box-shadow:0 0 0 34px rgba(176,141,87,.04);pointer-events:none}
+
+/* layout: foto + texto */
+.split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);width:100%;height:100%}
+.split.rev{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
+.split.rev .ph{order:2}
+.ph{position:relative;overflow:hidden;background:#1E1A17}
+.ph .img{position:absolute;inset:-4%;background:center/cover no-repeat;transform:scale(1.18);filter:grayscale(.35) contrast(1.05);transition:transform 9s var(--ease),filter 1.6s var(--ease),opacity 1.4s var(--ease);opacity:0}
+.slide.on .ph .img{transform:scale(1.02) translate(-1.2%,-.8%);filter:grayscale(0) contrast(1.05);opacity:1}
+.ph .art{position:absolute;inset:0;opacity:0;transition:opacity 1.4s var(--ease)}
+.slide.on .ph .art{opacity:1}
+.ph:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,17,15,0) 55%,rgba(20,17,15,.65));pointer-events:none}
+.ph .cap{position:absolute;left:var(--g);bottom:26px;z-index:2;color:var(--paper);font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;opacity:.85}
+.ph .curtain{position:absolute;inset:0;background:var(--ink);transform-origin:right;transform:scaleX(1);transition:transform 1.1s var(--ease) .1s;z-index:3}
+.slide.on .ph .curtain{transform:scaleX(0)}
+
+.tx{position:relative;display:flex;flex-direction:column;min-height:0;padding:max(26px,env(safe-area-inset-top)) var(--g) 0}
+.sc{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;display:flex}
+.sc::-webkit-scrollbar{display:none}
+.sc-in{margin:auto 0;width:100%;max-width:560px;padding:20px 0 28px}
+.full .tx{width:100%;align-items:center}
+.full .sc-in{max-width:880px;margin:auto}
+
+/* topo e rodapé */
+.sh{flex:none;display:flex;justify-content:space-between;align-items:center;font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+.sh b{color:var(--gold);font-weight:500}
+.brand{font-weight:500;color:var(--ink)}.dark .brand{color:var(--paper)}
+.sf{flex:none;display:flex;align-items:center;gap:14px;padding:10px 0 max(18px,env(safe-area-inset-bottom))}
+.nav{flex:none;width:46px;height:46px;border-radius:50%;border:1px solid rgba(176,141,87,.55);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:20px;background:none;cursor:pointer;transition:background .3s,color .3s,transform .3s}
+.nav:hover{transform:translateY(-2px)}
+.nav.next{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.dark .nav.next{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.nav[hidden]{visibility:hidden;display:flex}
+.seg{flex:1;display:flex;gap:4px}
+.seg i{flex:1;height:2px;background:rgba(176,141,87,.2);border-radius:2px;transition:background .4s,height .4s;cursor:pointer}
+.seg i.past{background:rgba(176,141,87,.55)}.seg i.on{background:var(--gold);height:3px}
+
+/* tipografia */
+.kicker{display:flex;align-items:center;gap:12px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;font-weight:500;color:var(--muted);margin-bottom:18px}
+.kicker b{color:var(--gold);font-weight:600}
+.kicker .rule{width:28px;height:1px;background:var(--gold)}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;letter-spacing:-.01em}
+h1{font-size:clamp(58px,9vw,124px);line-height:.9;font-weight:300}
+h1 span{display:block;font-style:italic;color:var(--gold);font-size:.42em;letter-spacing:.02em;margin-top:14px}
+h2{font-size:clamp(34px,4.4vw,58px);line-height:1.02;margin-bottom:22px}
+.lead{font-size:18px;color:var(--body);max-width:520px}
+.dark .lead,.dark li,.dark p{color:rgba(247,243,236,.82)}
+p+p{margin-top:12px}
+ul.dots{list-style:none;margin-top:20px}
+ul.dots li{position:relative;padding:0 0 12px 22px;color:var(--body)}
+ul.dots li:before{content:"";position:absolute;left:0;top:.72em;width:9px;height:1px;background:var(--gold)}
+ul.dots b{font-weight:500;color:var(--ink)}.dark ul.dots b{color:var(--paper)}
+.note{font-size:13.5px;color:var(--muted);margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+
+/* revelação escalonada */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.slide.on .rv{opacity:1;transform:none}
+.slide.on .rv:nth-child(2){transition-delay:.12s}.slide.on .rv:nth-child(3){transition-delay:.24s}.slide.on .rv:nth-child(4){transition-delay:.36s}.slide.on .rv:nth-child(5){transition-delay:.48s}.slide.on .rv:nth-child(6){transition-delay:.6s}.slide.on .rv:nth-child(7){transition-delay:.72s}
+
+/* capa */
+.cover .tx{justify-content:space-between}
+.gate{margin-top:30px;max-width:460px}
+.gate label{display:block;font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.gate .row{display:flex;border-bottom:1px solid var(--ink)}
+.gate input{flex:1;border:0;background:none;font:400 22px "Cormorant Garamond",Georgia,serif;padding:8px 0;outline:none;color:var(--ink)}
+.gate button{border:0;background:none;font:500 11px Jost,sans-serif;letter-spacing:.28em;text-transform:uppercase;cursor:pointer;color:var(--gold)}
+.skip{display:inline-flex;gap:10px;align-items:center;margin-top:20px;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);background:none;border:0;cursor:pointer}
+.skip span{display:inline-block;animation:nudge 1.8s ease-in-out infinite;color:var(--gold);font-size:16px;letter-spacing:0}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(8px)}}
+
+/* índice */
+.chapters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:28px}
+.chapters button{background:var(--paper);border:0;text-align:left;padding:22px 20px;cursor:pointer;font:inherit;color:inherit;transition:background .35s}
+.chapters button:hover{background:#EFE8DC}
+.chapters small{display:block;font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.chapters strong{display:block;font:400 23px/1.1 "Cormorant Garamond",Georgia,serif;margin-bottom:6px}
+.chapters span{font-size:13px;color:var(--muted)}
+
+/* números */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:26px 0 6px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0}
+.stats b{display:block;font:300 34px/1 "Cormorant Garamond",Georgia,serif;color:var(--gold)}
+.stats span{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+
+/* linha do tempo */
+.tl{list-style:none;counter-reset:t;margin-top:8px}
+.tl li{position:relative;padding:0 0 16px 46px;counter-increment:t}
+.tl li:before{content:counter(t,decimal-leading-zero);position:absolute;left:0;top:0;font:400 20px "Cormorant Garamond",Georgia,serif;color:var(--gold)}
+.tl li:after{content:"";position:absolute;left:30px;top:8px;bottom:0;width:1px;background:var(--line)}
+.tl small{display:block;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+.tl strong{font-weight:500}
+
+/* obras */
+.works{display:grid;gap:14px;margin-top:6px}
+.work{display:grid;grid-template-columns:52px 1fr;gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.dark .work{border-color:rgba(247,243,236,.12)}
+.play{width:52px;height:52px;border-radius:50%;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;color:var(--gold);text-decoration:none;font-size:15px;transition:background .3s,color .3s}
+.play:hover{background:var(--gold);color:var(--ink)}
+.work h3{font:500 25px/1.1 "Cormorant Garamond",Georgia,serif;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.work h3 small{font:500 10px Jost,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.work p{font-size:14.5px;color:var(--body);margin:4px 0 8px}
+.acts{display:flex;gap:16px;flex-wrap:wrap}
+.acts a,.acts button{font:500 10.5px Jost,sans-serif;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;color:var(--ink);background:none;border:0;border-bottom:1px solid var(--gold);padding-bottom:2px;cursor:pointer}
+.dark .acts a,.dark .acts button{color:var(--paper)}
+.acts button.saved{color:var(--gold)}
+.podiums{display:grid;grid-template-columns:1fr 1fr;gap:12px 22px;margin-top:18px}
+.podiums div{border-top:1px solid var(--line);padding-top:10px}
+.podiums b{display:block;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:500}
+.podiums span{font-size:14px;color:var(--body)}
+ol.tracks{list-style:none;margin-top:14px}
+ol.tracks li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid rgba(247,243,236,.12)}
+ol.tracks a{text-decoration:none;font:400 20px "Cormorant Garamond",Georgia,serif}
+ol.tracks a:hover{color:var(--gold2)}
+ol.tracks small{font-size:10px;letter-spacing:.24em;color:var(--gold2);white-space:nowrap}
+
+/* minha escuta */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.chips button{border:1px solid rgba(176,141,87,.5);background:none;border-radius:40px;padding:8px 14px;font:400 13px Jost,sans-serif;cursor:pointer;color:inherit;transition:background .3s}
+.chips button.saved,.chips button:hover{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+#list{list-style:none;min-height:40px;margin:6px 0 18px;font-size:14.5px}
+#list li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid rgba(247,243,236,.12)}
+#list li button{background:none;border:0;color:var(--muted);cursor:pointer}
+.cta{display:inline-flex;align-items:center;gap:10px;background:var(--gold);color:var(--ink);border:0;padding:15px 24px;font:500 11px Jost,sans-serif;letter-spacing:.26em;text-transform:uppercase;text-decoration:none;cursor:pointer;margin:6px 10px 0 0}
+.cta.ghost{background:none;color:inherit;border:1px solid rgba(176,141,87,.6)}
+.fronts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.fronts label{cursor:pointer}
+.fronts input{display:none}
+.fronts span{display:inline-block;border:1px solid rgba(247,243,236,.25);padding:8px 14px;font-size:13px;transition:all .3s}
+.fronts input:checked+span{border-color:var(--gold);color:var(--gold2)}
+
+/* fim */
+.links{display:flex;flex-wrap:wrap;gap:22px;margin-top:28px}
+.links a{font-size:11px;letter-spacing:.26em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid var(--gold);padding-bottom:3px}
+
+/* arte gerativa (quando não houver foto) */
+.staff{position:absolute;inset:0;background:radial-gradient(120% 90% at 30% 20%,#3a2f25 0,#14110F 70%)}
+.staff svg{position:absolute;inset:0;width:100%;height:100%}
+.staff path{fill:none;stroke:rgba(217,190,140,.35);stroke-width:1;stroke-dasharray:1400;stroke-dashoffset:1400;transition:stroke-dashoffset 3.2s var(--ease)}
+.slide.on .staff path{stroke-dashoffset:0}
+.staff .big{position:absolute;right:8%;bottom:12%;font:300 clamp(120px,22vw,320px)/.8 "Cormorant Garamond",Georgia,serif;color:rgba(217,190,140,.12);font-style:italic}
+
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,40px);background:var(--ink);color:var(--paper);padding:12px 20px;font-size:13px;opacity:0;transition:all .4s var(--ease);z-index:20;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:860px){
+ .split,.split.rev{grid-template-columns:1fr;grid-template-rows:34vh 1fr}
+ .split.rev .ph{order:0}
+ .chapters{grid-template-columns:1fr 1fr}
+ .podiums{grid-template-columns:1fr}
+ .stats b{font-size:28px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.deck{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!--
+  ============================================================
+  COMO EDITAR
+  1) FOTOS: no objeto PHOTOS (no fim do arquivo), cole o endereço
+     (URL) ou um data:image/jpeg;base64,... de cada foto.
+     Foto vazia = arte animada em dourado no lugar.
+  2) LINKS: no objeto LINKS, cole o YouTube/Spotify de cada obra.
+  3) CONTATO: CONTACT_EMAIL e WHATSAPP.
+  ============================================================
+-->
+
+<main class="deck" id="deck">
+
+<!-- 0 · CAPA -->
+<section class="slide cover" data-photo="cover" data-cap="Foto: Nadja Kouchi · Acervo TV Cultura">
+ <div class="split">
+  <div class="ph"></div>
+  <div class="tx">
+   <div class="sh"><span class="brand">Studio Kephra</span><span>São Paulo</span></div>
+   <div class="sc"><div class="sc-in">
+    <div class="kicker rv"><span class="rule"></span>Portfólio artístico · <b>2026</b></div>
+    <h1 class="rv">João Rocha<span>maestro e compositor</span></h1>
+    <p class="lead rv" style="margin-top:26px">Algumas páginas sobre o meu trabalho (gravações, estreias e projetos recentes) para você explorar e ouvir no seu tempo.</p>
+    <form class="gate rv" id="gate">
+     <label for="nm">Para tornar esta visita mais próxima, como posso te chamar?</label>
+     <div class="row"><input id="nm" autocomplete="given-name" placeholder="Seu nome"><button>Entrar →</button></div>
+    </form>
+    <button class="skip rv" data-go="1">Explorar diretamente <span>→</span></button>
+   </div></div>
+   <div class="sf"></div>
+  </div>
+ </div>
+</section>
+
+<!-- 1 · ROTEIRO -->
+<section class="slide full">
+ <div class="tx">
+  <div class="sh" style="width:100%"><span class="brand">Studio Kephra</span><span><b>Roteiro</b></span></div>
+  <div class="sc" style="width:100%"><div class="sc-in">
+   <div class="kicker rv"><span class="rule"></span>Do prelúdio para cá</div>
+   <h2 class="rv">Que alegria receber você aqui, <em id="hello">caro colega</em>.</h2>
+   <p class="lead rv">Em vez de um currículo extenso, organizei minhas obras, vídeos de pódio e trajetória em capítulos curtos. Por onde você prefere começar?</p>
+   <div class="chapters rv">
+    <button data-go="2"><small>01 · Síntese</small><strong>Biografia reduzida</strong><span>Formação internacional, prêmios e atuação hoje</span></button>
+    <button data-go="6"><small>02 · Orquestra</small><strong>Sinfônica &amp; Concertos</strong><span>OSUSP, OSPA, Tatuí e estreias recentes</span></button>
+    <button data-go="5"><small>03 · Pódio</small><strong>Regência orquestral</strong><span>Vídeos em concerto e orquestras convidadas</span></button>
+    <button data-go="7"><small>04 · Conjuntos</small><strong>Música de câmara</strong><span>Cordas, sopros e duo com Emmanuele Baldini</span></button>
+    <button data-go="8"><small>05 · Voz &amp; Piano</small><strong>Música vocal</strong><span>Camões, Graciliano Ramos e T. Williams</span></button>
+    <button data-go="9"><small>06 · Palco lírico</small><strong>Ópera</strong><span>O Almirante Negro (Theatro Municipal de SP)</span></button>
+   </div>
+  </div></div>
+  <div class="sf" style="width:100%"></div>
+ </div>
+</section>
+
+<!-- 2 · BIOGRAFIA -->
+<section class="slide" data-photo="bio" data-art="I">
+ <div class="split rev">
+  <div class="ph"></div>
+  <div class="tx">
+   <div class="sh"><span class="brand">01</span><span><b>Biografia reduzida</b></span></div>
+   <div class="sc"><div class="sc-in">
+    <div class="kicker rv"><span class="rule"></span>Síntese</div>
+    <h2 class="rv">Rigor de concerto e <em>criação viva</em> em São Paulo.</h2>
+    <p class="lead rv">Nascido em Santos, João Rocha atua na interseção entre a regência orquestral, a composição sinfônica e operística e a criação de novas instituições musicais no Brasil.</p>
+    <div class="stats rv"><div><b>2026</b><span>Fundador · OS-UZP</span></div><div><b>4 países</b><span>BR · DE · EUA · CZ</span></div><div><b>ICAMus</b><span>Obra arquivada em Prato</span></div></div>
+    <ul class="dots rv">
+     <li><b>Encomendas de referência:</b> O Almirante Negro (Theatro Municipal de São Paulo, 2025), Abertura O Tempo e o Vento (OSPA, 2025), SATOR (Camerata Antiqua de Curitiba) e obras para a OSUSP.</li>
+     <li><b>Pódios recentes:</b> OSPA, OSBA, OSES, Sinfônica de Sorocaba, OCAM/USP, Camerata Antiqua de Curitiba, Orquestra Vortz e OSUSP.</li>
+     <li><b>Difusão e mídia:</b> jurado do Prelúdio (TV Cultura) e criador/apresentador da série premiada Brasil Afro-Sinfônico (Rádio Cultura FM).</li>
+    </ul>
+   </div></div>
+   <div class="sf"></div>
+  </div>
+ </div>
+</section>
+
+<!-- 3 · CAMINHO -->
+<section class="slide" data-photo="path" data-art="II">
+ <div class="split">
+  <div class="ph"></div>
+  <div class="tx">
+   <div class="sh"><span class="brand">02</span><span><b>Trajetória</b></span></div>
+   <div class="sc"><div class="sc-in">
+    <div class="kicker rv"><span class="rule"></span>Acadêmica e artística</div>
+    <h2 class="rv">De Santos a São Paulo, pela <em>Alemanha</em> e pelos <em>EUA</em>.</h2>
+    <ol class="tl rv">
+     <li><small>Campinas · Unicamp</small><strong>Bacharelado em Regência.</strong> Prêmio Prata da Casa · 1º Prêmio no Concurso Eleazar de Carvalho (2012)</li>
+     <li><small>Rostock · Alemanha</small><strong>Bolsista do DAAD.</strong> Estudos avançados na Hochschule für Musik und Theater Rostock</li>
+     <li><small>Cincinnati · EUA</small><strong>Mestrado (MM) no CCM</strong>, com bolsa integral</li>
+     <li><small>Kentucky · EUA</small><strong>Doutorado em Regência (DMA).</strong> Bolsa integral; regente assistente da orquestra e da ópera</li>
+     <li><small>Nova York &amp; Praga · 2019–20</small><strong>Carnegie Hall &amp; Estates Theatre.</strong> UKSO em NY; assistente em Le Nozze di Figaro em Praga</li>
+     <li><small>Brasil · 2022–2026</small><strong>Estreias &amp; fundação da OS-UZP.</strong> OSUSP, Camerata Antiqua, OSPA, OSBA, OSES, OCAM e OS-UZP</li>
+    </ol>
+    <p class="note rv">Estudos e masterclasses: Marin Alsop, Isaac Karabtchevsky, Roberto Tibiriçá, Fábio Mechetti, Neil Thomson, Nicolás Pasquet, Mark Gibson e John Nardolillo.</p>
+   </div></div>
+   <div class="sf"></div>
+  </div>
+ </div>
+</section>
+
+<!-- 4 · HOJE · OS-UZP -->
+<section class="slide dark" data-photo="osuzp" data-cap="Estreia pública · Troféu Raça Negra · nov/2026" data-art="III">
+ <div class="split rev">
+  <div class="ph"></div>
+  <div class="tx">
+   <div class="sh"><span class="brand">03</span><span><b>Hoje · OS-UZP</b></span></div>
+   <div class="sc"><div class="sc-in">
+    <div class="kicker rv"><span class="rule"></span>Direção artística</div>
+    <h2 class="rv">Orquestra Sinfônica da Universidade <em>Zumbi dos Palmares</em>.</h2>
+    <p class="lead rv">Maestro titular e diretor artístico fundador de uma orquestra construída do zero, numa universidade criada para ampliar o acesso de afro-brasileiros ao ensino superior.</p>
+    <ul class="dots rv">
+     <li>Ensaios iniciados em agosto e estreia pública em <b>20 de novembro de 2026</b>, na cerimônia do Troféu Raça Negra (Espaço Unimed).</li>
+     <li>Repertório que parte de compositores negros, de José Maurício Nunes Garcia aos criadores vivos, em diálogo com o grande repertório sinfônico.</li>
+     <li>Formação e profissionalização com bolsas de extensão universitária para os músicos.</li>
+    </ul>
+   </div></div>
+   <div class="sf"></div>
+  </div>
+ </div>
+</section>
+
+<!-- 5 · REGÊNCIA -->
+<section class="slide" data-photo="podium" data-art="IV">
+ <div class="split">
+  <div class="ph"></div>
+  <div class="tx">
+   <div class="sh"><span class="brand">04</span><span><b>No pódio</b></span></div>
+   <div class="sc"><div class="sc-in">
+    <div class="kicker rv"><span class="rule"></span>Regência orquestral</div>
+    <h2 class="rv">O gesto <em>à frente</em> da orquestra.</h2>
+    <div class="works rv">
+     <div class="work"><a class="play" data-link="cincoTrechos" target="_blank" rel="noopener">▶</a><div><h3>Cinco trechos</h3><p>Amostra rápida, em cinco momentos contrastantes, do gesto e do trabalho à frente da orquestra.</p><div class="acts"><a data-link="cincoTrechos" target="_blank" rel="noopener">Assistir ↗</a><button data-save="Cinco trechos (regência)">☆ Ouvir depois</button></div></div></div>
+     <div class="work"><a class="play" data-link="molinera" target="_blank" rel="noopener">▶</a><div><h3>Molinera</h3><p>Bis ao vivo do espetáculo do Duo Rocha Gândara no palco do Sesc Santos.</p><div class="acts"><a data-link="molinera" target="_blank" rel="noopener">Assistir ↗</a><button data-save="Molinera (Duo Rocha Gândara)">☆ Ouvir depois</button></div></div></div>
+    </div>
+    <div class="podiums rv">
+     <div><b>OCAM · USP (2026)</b><span>Villa-Lobos, Farrenc e duas estreias</span></div>
+     <div><b>OSPA · Porto Alegre (2025)</b><span>Estreia de O Tempo e o Vento, Copland e Nepomuceno</span></div>
+     <div><b>OSBA · Bahia (2024)</b><span>Brahms e Sinfonia nº 6 de Dvořák</span></div>
+     <div><b>OSES &amp; Sorocaba (2024)</b><span>Séries de assinatura</span></div>
+     <div><b>Camerata Antiqua &amp; Vortz (2023)</b><span>Estreia de SATOR · Sonho de uma Noite de Verão</span></div>
+     <div><b>OSUSP · Carnegie Hall · Praga</b><span>Estreia Concerto p/ Piano (2022) · UKSO e Estates Theatre</span></div>
+    </div>
+   </div></div>
+   <div class="sf"></div>
+  </div>
+ </div>
+</section>
+
+<!-- 6 · SINFÔNICA -->
+<section class="slide" data-photo="symphonic" data-art="V">
+ <div class="split rev">
+  <div class="ph"></div>
+  <div class="tx">
+   <div class="sh"><span class="brand">05</span><span><b>Orquestra e solista</b></span></div>
+   <div class="sc"><div class="sc-in">
+    <div class="kicker rv"><span class="rule"></span>Composição</div>
+    <h2 class="rv">Música sinfônica <em>&amp; concertos</em>.</h2>
+    <div class="works rv">
+     <div class="work"><a class="play" data-link="concertoPiano" target="_blank" rel="noopener">▶</a><div><h3>Concerto para Piano nº 1 <small>21 min</small></h3><p>Allegro strepitoso, Canzona e Pagode. Dedicado a Hercules Gomes (piano), com a OSUSP sob minha regência (2022); reapresentado pela OSES.</p><div class="acts"><a data-link="concertoPiano" target="_blank" rel="noopener">Ouvir concerto ↗</a><button data-save="Concerto p/ Piano nº 1">☆ Ouvir depois</button></div></div></div>
+     <div class="work"><a class="play" data-link="tempoVento" target="_blank" rel="noopener">▶</a><div><h3>Abertura O Tempo e o Vento <small>OSPA</small></h3><p>Encomenda da OSPA para os 120 anos de Erico Verissimo. Estreia pela Sinfônica de Porto Alegre sob minha regência (maio/2025).</p><div class="acts"><a data-link="tempoVento" target="_blank" rel="noopener">Ouvir abertura ↗</a><button data-save="O Tempo e o Vento (OSPA)">☆ Ouvir depois</button></div></div></div>
+     <div class="work"><a class="play" data-link="postMortem" target="_blank" rel="noopener">▶</a><div><h3>Post Mortem <small>10 min</small></h3><p>A última canção para Liesel Meminger. Estreia pela Orquestra do Conservatório de Tatuí, regência de Emmanuele Baldini (2022).</p><div class="acts"><a data-link="postMortem" target="_blank" rel="noopener">Ouvir obra ↗</a><button data-save="Post Mortem">☆ Ouvir depois</button></div></div></div>
+    </div>
+    <p class="note rv">Também no catálogo sinfônico: Os Jardins das Praias de Santos (gravada pela OSB, 2023) e Noturna (gravada pela Sinfônica de Indaiatuba, 2025). Partituras editadas pelas Edições Kephra.</p>
+   </div></div>
+   <div class="sf"></div>
+  </div>
+ </div>
+</section>
+
+<!-- 7 · CÂMARA -->
+<section class="slide" data-photo="chamber" data-art="VI">
+ <div class="split">
+  <div class="ph"></div>
+  <div class="tx">
+   <div class="sh"><span class="brand">06</span><span><b>Duos, sopros e cordas</b></span></div>
+   <div class="sc"><div class="sc-in">
+    <div class="kicker rv"><span class="rule"></span>Composição</div>
+    <h2 class="rv">Música de câmara <em>&amp; conjuntos</em>.</h2>
+    <div class="works rv">
+     <div class="work"><a class="play" data-link="souvenir" target="_blank" rel="noopener">▶</a><div><h3>Souvenir <small>7 min</small></h3><p>Para violino e piano, dedicada a Emmanuele Baldini. Estreia mundial com Baldini e Luca Delle Donne em São Paulo (agosto de 2022).</p><div class="acts"><a data-link="souvenir" target="_blank" rel="noopener">Ouvir estreia ↗</a><button data-save="Souvenir (câmara)">☆ Ouvir depois</button></div></div></div>
+    </div>
+    <ul class="dots rv">
+     <li><b>SATOR (2023), orquestra de cordas:</b> encomenda da Camerata Antiqua de Curitiba, estreada sob minha regência ao lado de obras de Bartók e Elgar.</li>
+     <li><b>Sinfonietta Concertante (2021), quinteto de sopros e cordas:</b> encomenda da OSUSP (dedicada a Fabio Cury, Alba Bomfim e OSUSP), reprogramada pela OSES e pela Sinfônica de Sorocaba.</li>
+     <li><b>Acervo internacional:</b> obras de câmara, vocais e sinfônicas arquivadas e expostas no ICAMus (Centro Internacional de Música das Américas), em Prato, Itália.</li>
+    </ul>
+   </div></div>
+   <div class="sf"></div>
+  </div>
+ </div>
+</section>
+
+<!-- 8 · CANÇÕES -->
+<section class="slide" data-photo="songs" data-art="VII">
+ <div class="split rev">
+  <div class="ph"></div>
+  <div class="tx">
+   <div class="sh"><span class="brand">07</span><span><b>Literatura &amp; poesia</b></span></div>
+   <div class="sc"><div class="sc-in">
+    <div class="kicker rv"><span class="rule"></span>Música vocal</div>
+    <h2 class="rv">Ciclos de <em>canções</em>.</h2>
+    <div class="works rv">
+     <div class="work"><a class="play" data-link="camoesClipe" target="_blank" rel="noopener">▶</a><div><h3>Camões <small>8 min</small></h3><p>Três canções sobre sonetos de Luís de Camões (Alma minha gentil, Erros meus e Amor é fogo). Fellipe Oliveira e Durval Cesetti.</p><div class="acts"><a data-link="camoesClipe" target="_blank" rel="noopener">Videoclipe ↗</a><a data-link="camoesVivo" target="_blank" rel="noopener">Ao vivo ↗</a><button data-save="Ciclo Camões">☆ Ouvir depois</button></div></div></div>
+     <div class="work"><a class="play" data-link="carcere1" target="_blank" rel="noopener">▶</a><div><h3>Memórias do Cárcere <small>4 min</small></h3><p>Ciclo sobre a obra de Graciliano Ramos (2021). Parte I: “O emburrecimento era necessário”.</p><div class="acts"><a data-link="carcere1" target="_blank" rel="noopener">Parte I ↗</a><a data-link="carcere3" target="_blank" rel="noopener">Parte III: Colônia Correcional ↗</a><button data-save="Memórias do Cárcere">☆ Ouvir depois</button></div></div></div>
+     <div class="work"><a class="play" data-link="tennessee" target="_blank" rel="noopener">▶</a><div><h3>Tennessee Williams’ Songs</h3><p>Canções para soprano e piano sobre poemas de Tennessee Williams. Jessica Bayne, soprano.</p><div class="acts"><a data-link="tennessee" target="_blank" rel="noopener">Ouvir ciclo ↗</a><button data-save="Tennessee Williams’ Songs">☆ Ouvir depois</button></div></div></div>
+    </div>
+   </div></div>
+   <div class="sf"></div>
+  </div>
+ </div>
+</section>
+
+<!-- 9 · ÓPERA -->
+<section class="slide dark" data-photo="opera" data-art="VIII">
+ <div class="split">
+  <div class="ph"></div>
+  <div class="tx">
+   <div class="sh"><span class="brand">08</span><span><b>Theatro Municipal de SP · 2025</b></span></div>
+   <div class="sc"><div class="sc-in">
+    <div class="kicker rv"><span class="rule"></span>Ópera · encomenda</div>
+    <h2 class="rv">O Almirante <em>Negro</em>.</h2>
+    <p class="lead rv">Ópera sobre João Cândido, o marinheiro que liderou a Revolta da Chibata em 1910. Libreto de Dione Carlos. Ouça sete trechos selecionados:</p>
+    <ol class="tracks rv">
+     <li><a data-link="op1" target="_blank" rel="noopener">01 · Prólogo</a><small>ABERTURA</small></li>
+     <li><a data-link="op2" target="_blank" rel="noopener">02 · Dois mil homens sob o meu comando</a><small>ATO 3</small></li>
+     <li><a data-link="op3" target="_blank" rel="noopener">03 · Acende o fogo no centro do terreiro</a><small>ATO 3</small></li>
+     <li><a data-link="op4" target="_blank" rel="noopener">04 · Traição governamental e repressão</a><small>ATO 4</small></li>
+     <li><a data-link="op5" target="_blank" rel="noopener">05 · Stabat Mater</a><small>ATO 4</small></li>
+     <li><a data-link="op6" target="_blank" rel="noopener">06 · Yemanjá Ogunté salva João Cândido</a><small>ATO 4</small></li>
+     <li><a data-link="op7" target="_blank" rel="noopener">07 · Epílogo · Final</a><small>FECHAMENTO</small></li>
+    </ol>
+    <div class="acts rv" style="margin-top:16px"><button data-save="O Almirante Negro">☆ Salvar ópera na minha escuta</button></div>
+   </div></div>
+   <div class="sf"></div>
+  </div>
+ </div>
+</section>
+
+<!-- 10 · OUTRAS INICIATIVAS -->
+<section class="slide" data-photo="radio" data-art="IX">
+ <div class="split rev">
+  <div class="ph"></div>
+  <div class="tx">
+   <div class="sh"><span class="brand">09</span><span><b>Lírico, rádio &amp; formação</b></span></div>
+   <div class="sc"><div class="sc-in">
+    <div class="kicker rv"><span class="rule"></span>Catálogo e iniciativas</div>
+    <h2 class="rv">Outras óperas <em>&amp; iniciativas</em>.</h2>
+    <div class="works rv">
+     <div class="work"><a class="play" data-link="theBond" target="_blank" rel="noopener">▶</a><div><h3>There’s Nothing But a Voice Inside</h3><p>Ária da ópera The Bond, em versão para soprano e piano. Também no catálogo lírico: Inês, ópera em quatro quadros (2021).</p><div class="acts"><a data-link="theBond" target="_blank" rel="noopener">Ouvir ária ↗</a><button data-save="The Bond (ária)">☆ Ouvir depois</button></div></div></div>
+    </div>
+    <ul class="dots rv">
+     <li><b>Brasil Afro-Sinfônico (Rádio Cultura FM):</b> série radiofônica que criei e apresento sobre compositores e intérpretes negros na música de concerto. Prêmio Santos Arte Preta 2024.</li>
+     <li><b>Academia Kephra &amp; ensino:</b> mentoria e masterclasses para jovens regentes (incluindo série na ECA/USP em 2026 e o curso A Arte do Arranjo, a convite da OSB).</li>
+     <li><b>Inovação cultural:</b> direção artística musical da campanha Flavor of Songs (Tramontina &amp; Spotify), shortlist no Cannes Lions.</li>
+    </ul>
+   </div></div>
+   <div class="sf"></div>
+  </div>
+ </div>
+</section>
+
+<!-- 11 · MINHA ESCUTA -->
+<section class="slide dark full">
+ <div class="tx">
+  <div class="sh" style="width:100%"><span class="brand">Studio Kephra</span><span><b>Minha escuta</b></span></div>
+  <div class="sc" style="width:100%"><div class="sc-in">
+   <div class="kicker rv"><span class="rule"></span>Para ouvir com calma ou conversar</div>
+   <h2 class="rv">Sua pasta <em>de escuta</em>.</h2>
+   <p class="lead rv">Toque em ☆ Ouvir depois em qualquer obra, ou adicione um destaque abaixo, para guardar os links ou iniciar uma conversa direta comigo.</p>
+   <div class="chips rv">
+    <button data-save="Concerto p/ Piano nº 1">+ Concerto p/ Piano nº 1</button>
+    <button data-save="O Tempo e o Vento (OSPA)">+ O Tempo e o Vento</button>
+    <button data-save="O Almirante Negro">+ O Almirante Negro</button>
+    <button data-save="Ciclo Camões">+ Ciclo Camões</button>
+    <button data-save="Souvenir (câmara)">+ Souvenir</button>
+   </div>
+   <ul id="list" class="rv"></ul>
+   <p class="rv" style="font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold2)">Qual frente mais dialoga com o seu momento?</p>
+   <div class="fronts rv">
+    <label><input type="checkbox" value="Regência convidada"><span>Regência convidada</span></label>
+    <label><input type="checkbox" value="Programação / Encomenda"><span>Programação / Encomenda</span></label>
+    <label><input type="checkbox" value="Ópera & Câmara"><span>Ópera &amp; Câmara</span></label>
+    <label><input type="checkbox" value="Projetos & OS-UZP"><span>Projetos &amp; OS-UZP</span></label>
+   </div>
+   <div class="rv" style="margin-top:22px"><a class="cta" id="write">Escrever para João →</a><button class="cta ghost" id="copy">Copiar minha lista</button></div>
+  </div></div>
+  <div class="sf" style="width:100%"></div>
+ </div>
+</section>
+
+<!-- 12 · FIM -->
+<section class="slide" data-photo="end" data-art="✦">
+ <div class="split">
+  <div class="ph"></div>
+  <div class="tx">
+   <div class="sh"><span class="brand">Studio Kephra</span><span>Fim</span></div>
+   <div class="sc"><div class="sc-in">
+    <div class="kicker rv"><span class="rule"></span>Obrigado pela escuta</div>
+    <h2 class="rv">Será um prazer continuar a conversa e, quem sabe, <em>fazer música juntos</em>.</h2>
+    <p class="serif rv" style="font-size:30px;margin-top:20px">João Rocha</p>
+    <p class="rv" style="font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)">Maestro · Compositor</p>
+    <div class="links rv">
+     <a data-link="site" target="_blank" rel="noopener">jrconductor.com ↗</a>
+     <a data-link="youtube" target="_blank" rel="noopener">YouTube ↗</a>
+     <a data-link="instagram" target="_blank" rel="noopener">@joaorocha_conductor ↗</a>
+     <a data-link="linkedin" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+    <button class="skip rv" data-go="0" style="margin-top:30px">↺ Voltar ao início</button>
+   </div></div>
+   <div class="sf"></div>
+  </div>
+ </div>
+</section>
+
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===== EDITE AQUI ===== */
+const PHOTOS = {
+  cover:"", bio:"", path:"", osuzp:"", podium:"", symphonic:"",
+  chamber:"", songs:"", opera:"", radio:"", end:""
+};
+const LINKS = {
+  cincoTrechos:"", molinera:"", concertoPiano:"", tempoVento:"", postMortem:"",
+  souvenir:"", camoesClipe:"", camoesVivo:"", carcere1:"", carcere3:"", tennessee:"",
+  op1:"", op2:"", op3:"", op4:"", op5:"", op6:"", op7:"", theBond:"",
+  site:"https://jrconductor.com", youtube:"", instagram:"https://instagram.com/joaorocha_conductor", linkedin:""
+};
+const CONTACT_EMAIL = "";   // ex.: contato@studiokephra.com
+/* ====================== */
+
+const deck=document.getElementById('deck'),slides=[...deck.children],N=slides.length;
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+
+// fotos ou arte
+slides.forEach(s=>{
+  const ph=$('.ph',s); if(!ph) return;
+  const src=PHOTOS[s.dataset.photo];
+  if(src){const d=document.createElement('div');d.className='img';d.style.backgroundImage=`url("${src}")`;ph.appendChild(d)}
+  else{
+    const w=document.createElement('div');w.className='art staff';
+    let p='';for(let i=0;i<5;i++){const y=38+i*6;p+=`<path d="M-50 ${y} C 200 ${y-10}, 400 ${y+12}, 1100 ${y-4}" vector-effect="non-scaling-stroke"/>`}
+    w.innerHTML=`<svg viewBox="0 0 1000 100" preserveAspectRatio="none">${p}</svg><div class="big">${s.dataset.art||'K'}</div>`;
+    ph.appendChild(w);
+  }
+  if(s.dataset.cap){const c=document.createElement('div');c.className='cap';c.textContent=s.dataset.cap;ph.appendChild(c)}
+  const cu=document.createElement('div');cu.className='curtain';ph.appendChild(cu);
+});
+
+// links
+$$('[data-link]').forEach(a=>{
+  const u=LINKS[a.dataset.link];
+  if(u){a.href=u}else{a.removeAttribute('href');a.style.opacity=.45;a.title='Link em breve'}
+});
+
+// rodapé de navegação
+slides.forEach((s,i)=>{
+  const f=$('.sf',s);
+  f.innerHTML=`<button class="nav prev" aria-label="Anterior" ${i?'':'hidden'}>‹</button><div class="seg">${Array.from({length:N},(_,k)=>`<i class="${k<i?'past':k===i?'on':''}" data-go="${k}"></i>`).join('')}</div><button class="nav next" aria-label="Próximo">${i===N-1?'↺':'›'}</button>`;
+  $('.prev',f).onclick=()=>go(i-1);$('.next',f).onclick=()=>go(i===N-1?0:i+1);
+});
+function go(i){i=Math.max(0,Math.min(N-1,i));deck.scrollTo({left:i*deck.clientWidth,behavior:'smooth'})}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(t&&!t.closest('form'))go(+t.dataset.go)});
+
+// slide ativo
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.6)e.target.classList.add('on')}),{root:deck,threshold:[.6]});
+slides.forEach(s=>io.observe(s));
+slides[0].classList.add('on');
+const cur=()=>Math.round(deck.scrollLeft/deck.clientWidth);
+
+// teclado e roda do mouse
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;
+  if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(cur()+1)}
+  if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(cur()-1)}});
+let lock=0;
+deck.addEventListener('wheel',e=>{
+  const sc=e.target.closest('.sc');
+  if(sc&&sc.scrollHeight>sc.clientHeight+2){const atTop=sc.scrollTop<=0,atEnd=sc.scrollTop+sc.clientHeight>=sc.scrollHeight-2;
+    if((e.deltaY>0&&!atEnd)||(e.deltaY<0&&!atTop))return;}
+  if(Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
+  e.preventDefault();if(lock)return;lock=1;setTimeout(()=>lock=0,750);go(cur()+(e.deltaY>0?1:-1));
+},{passive:false});
+
+// nome do visitante
+const K='jr_portfolio_';
+function setName(n){if(!n)return;$('#hello').textContent=n;localStorage.setItem(K+'name',n)}
+setName(localStorage.getItem(K+'name'));
+$('#gate').onsubmit=e=>{e.preventDefault();setName($('#nm').value.trim());go(1)};
+
+// minha escuta
+let saved=JSON.parse(localStorage.getItem(K+'list')||'[]');
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2200)}
+function render(){
+  localStorage.setItem(K+'list',JSON.stringify(saved));
+  $('#list').innerHTML=saved.length?saved.map((w,i)=>`<li><span>☆ ${w}</span><button data-rm="${i}" aria-label="Remover">✕</button></li>`).join(''):'<li style="border:0;color:rgba(247,243,236,.5)">Nenhuma obra marcada ainda. Use os atalhos acima ou os botões ☆ Ouvir depois.</li>';
+  $$('[data-save]').forEach(b=>b.classList.toggle('saved',saved.includes(b.dataset.save)));
+  updateMail();
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-save]');
+  if(b){const w=b.dataset.save;if(saved.includes(w)){saved=saved.filter(x=>x!==w);toast('Removido da sua escuta')}else{saved.push(w);toast('Guardado em Minha escuta')}render()}
+  const r=e.target.closest('[data-rm]');if(r){saved.splice(+r.dataset.rm,1);render()}
+});
+$$('.fronts input').forEach(i=>i.onchange=updateMail);
+function body(){const n=localStorage.getItem(K+'name')||'';const f=$$('.fronts input:checked').map(i=>i.value);
+  return `Olá, João!${n?`\n\nAqui é ${n}.`:''}\n\nVi seu portfólio.${saved.length?`\n\nObras que separei:\n- ${saved.join('\n- ')}`:''}${f.length?`\n\nFrentes de interesse: ${f.join(', ')}.`:''}\n\n`}
+function updateMail(){const a=$('#write');a.href=`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Portfólio · conversa')}&body=${encodeURIComponent(body())}`}
+$('#copy').onclick=()=>navigator.clipboard.writeText(body()).then(()=>toast('Lista copiada'));
+render();
+</script>
+</body>
+</html>
